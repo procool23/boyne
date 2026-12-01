@@ -42,6 +42,7 @@
   var drawer = document.getElementById('drawer');
   if (toggle && drawer) {
     var setMenu = function (state) {
+      if (state && header) drawer.style.top = Math.max(0, header.getBoundingClientRect().bottom) + 'px';
       doc.classList.toggle('menu-open', state);
       toggle.setAttribute('aria-expanded', state ? 'true' : 'false');
       toggle.setAttribute('aria-label', state ? 'Close menu' : 'Open menu');

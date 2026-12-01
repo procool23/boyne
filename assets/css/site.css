@@ -116,9 +116,9 @@ li span.ico, div span.ico, a span.ico { display: inline-grid; margin: 0; font-si
 
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex: none; }
 .brand__mark { width: 42px; height: 42px; flex: none; }
-.brand__text { display: flex; flex-direction: column; line-height: 1; }
-.brand__name { font-family: var(--f-display); font-weight: 900; font-size: 1.5rem; font-variation-settings: "wdth" 125; letter-spacing: .02em; }
-.brand__sub { font-family: var(--f-display); font-weight: 600; font-size: .64rem; letter-spacing: .26em; text-transform: uppercase; color: var(--red); margin-top: 5px; }
+.brand__text { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1; font-size: 1.5rem; }
+.brand__name { font-family: var(--f-display); font-weight: 900; font-size: 1em; font-variation-settings: "wdth" 125; letter-spacing: 0; white-space: nowrap; }
+.brand__sub { font-family: var(--f-display); font-weight: 600; font-size: .42em; font-variation-settings: "wdth" 100; letter-spacing: var(--sub-ls, .186em); margin-right: calc(-1 * var(--sub-ls, .186em)); text-transform: uppercase; color: var(--red); margin-top: .3em; white-space: nowrap; }
 
 .nav { display: flex; align-items: stretch; height: 100%; margin-left: auto; }
 .nav > ul { display: flex; list-style: none; margin: 0; padding: 0; height: 100%; }
@@ -168,12 +168,14 @@ li span.ico, div span.ico, a span.ico { display: inline-grid; margin: 0; font-si
 .drawer nav { padding: 8px var(--gut) 24px; }
 .drawer ul { list-style: none; margin: 0; padding: 0; }
 .drawer > nav > ul > li { border-bottom: 1px solid var(--line); }
-.drawer a, .drawer summary { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; text-decoration: none; font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; font-variation-settings: "wdth" 106; cursor: pointer; list-style: none; }
+.drawer nav a, .drawer summary { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; text-decoration: none; font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; font-variation-settings: "wdth" 106; cursor: pointer; list-style: none; }
 .drawer summary::-webkit-details-marker { display: none; }
-.drawer summary svg { width: 16px; transition: transform .2s; }
+.drawer summary svg { width: 16px; height: 16px; flex: none; transition: transform .2s; }
+.drawer nav a svg { width: 18px; height: 18px; flex: none; }
+.drawer nav a { gap: 16px; }
 .drawer details[open] summary svg { transform: rotate(180deg); }
 .drawer details ul { padding: 0 0 12px; }
-.drawer details a { font-family: var(--f-text); font-weight: 500; font-size: 1.02rem; padding: 10px 0 10px 16px; border-left: 2px solid var(--line); }
+.drawer nav details a { font-family: var(--f-text); font-weight: 500; font-size: 1.02rem; padding: 10px 0 10px 16px; border-left: 2px solid var(--line); }
 .drawer__foot { margin-top: auto; padding: 20px var(--gut) 28px; background: var(--ink); color: #fff; display: grid; gap: 10px; }
 .drawer__foot p { margin: 0 0 6px; color: var(--muted-light); font-size: .9rem; }
 
@@ -539,7 +541,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
   .utility__right span { display: none; }
   .utility__right { gap: 16px; font-size: .8rem; }
   .utility__right .u-mail { display: none; }
-  .brand__name { font-size: 1.3rem; }
+  .brand__text { font-size: 1.3rem; }
   .brand__mark { width: 36px; height: 36px; }
   .facts { grid-template-columns: 1fr 1fr 1fr; }
   .facts div { padding-right: 12px; margin-right: 12px; }
